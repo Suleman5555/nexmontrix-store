@@ -23,7 +23,7 @@
 <div class="row"><span>Shipping</span><b id="coShip">–</b></div>
 <div class="row total"><span>Total (incl. VAT)</span><b id="coTotal">–</b></div></aside></div>
 <div id="coDone" class="done" style="display:none"><h2>Thank You for Your Order!</h2><p id="coMsg"></p><a class="btn" href="shop.html">Continue Shopping</a></div></section>
-<script>document.addEventListener('DOMContentLoaded',renderCheckout);
+<script>document.addEventListener('DOMContentLoaded',()=>renderCheckout());
 document.getElementById('coForm').addEventListener('submit',async e=>{e.preventDefault();
 const btn=document.getElementById('coBtn');const err=document.getElementById('coError');err.textContent='';
 const cart=getCart();if(!Object.keys(cart).length){err.textContent='Your cart is empty.';return;}
