@@ -18,7 +18,7 @@ const CATALOG = {
 
 const clean = (v, max = 200) => String(v ?? '').trim().slice(0, max);
 
-export default async function handler(request) {
+export async function POST(request) {
   if (request.method !== 'POST') {
     return Response.json({ error: 'Method not allowed' }, { status: 405 });
   }
