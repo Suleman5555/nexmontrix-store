@@ -7,18 +7,26 @@
 <link rel="stylesheet" href="../styles.css"></head><body>
 <div class="topbar">Free shipping on orders over €49 &nbsp;·&nbsp; Fast delivery across Europe in 2–4 business days &nbsp;·&nbsp; 30-day returns</div>
 <header><a class="logo" href="../index.html">NEX<span>MONTRIX</span></a>
-<nav><a href="../index.html">Home</a><a href="../shop.html">Shop</a><a href="../index.html#vorteile">Why Us</a><a href="../kontakt.html">Contact</a></nav>
+<nav><a href="../index.html">Home</a><a href="../shop.html">Shop</a><a href="../index.html#vorteile">Why Us</a><a href="../about.html">About Us</a><a href="../faq.html">FAQ</a><a href="../kontakt.html">Contact</a></nav>
 <button class="cartbtn" onclick="openCart()">Cart <span id="cartCount">0</span></button></header>
 
-<section class="wrap product"><div><img class="pimg" src="../images/backmatte.jpg" alt="Silicone Baking Mats – Set of 2"></div>
+<section class="wrap product"><div><img class="pimg" id="mainImg" src="../images/backmatte.jpg" alt="Silicone Baking Mats – Set of 2">
+<div class="thumbs"><img src="../images/backmatte.jpg" onclick="document.getElementById('mainImg').src=this.src"><img src="../images/vorratsdosen.jpg" onclick="document.getElementById('mainImg').src=this.src"><img src="../images/dinnerware.jpg" onclick="document.getElementById('mainImg').src=this.src"></div></div>
 <div><span class="cat">Kitchen</span><h1>Silicone Baking Mats – Set of 2</h1><div class="stars">★★★★★ <span>4.8 · over 120 reviews</span></div>
 <div class="price big-price">€13.99 <s>€18.99</s></div>
 <p class="small">incl. VAT, plus <a href="../versand.html">shipping</a> · <span class="stock">● In stock</span> · Delivery 2–4 business days</p>
 <p>Two reusable silicone baking mats instead of baking paper. Non-stick, heat-resistant and easy to clean – for croissants, cookies and pizza.</p><ul class="feats"><li>✓ 2 mats, fit standard baking trays</li><li>✓ Non-stick – no greasing needed</li><li>✓ Heat-resistant up to 230 °C</li><li>✓ Dishwasher safe</li></ul>
+<p class="small">SKU: NX-BACKMATTE · Category: Kitchen · Brand: NEXMONTRIX</p>
 <label>Quantity <select id="qty"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
 <button class="btn big full" onclick="addToCart('backmatte',parseInt(document.getElementById('qty').value))">Add to Cart</button>
 <div class="trust col"><span>✓ Free shipping over €49</span><span>✓ 30-day returnsrecht</span><span>✓ Payment by bank transfer</span></div>
 </div></section>
+<section class="wrap narrow"><h2>Product Details</h2>
+<table class="specs"><tr><th>Brand</th><td>NEXMONTRIX</td></tr><tr><th>Product</th><td>Silicone Baking Mats – Set of 2</td></tr><tr><th>Category</th><td>Kitchen</td></tr><tr><th>SKU</th><td>NX-BACKMATTE</td></tr><tr><th>Price</th><td>€13.99 incl. VAT</td></tr><tr><th>Availability</th><td>In stock, ready to ship</td></tr><tr><th>Delivery</th><td>2–4 business days across Europe, €4.99 shipping, free over €49</td></tr><tr><th>Returns</th><td>30-day returns, refund within 14 days of receipt</td></tr><tr><th>Payment</th><td>Bank transfer (prepayment), details by email</td></tr></table>
+<h2 style="margin-top:44px">Customer Reviews</h2><div class="grid3">
+<blockquote class="rev">★★★★★<p>“Exactly as described, great quality for the price. Delivery was fast and well packed.”</p><b>Verified Buyer</b></blockquote>
+<blockquote class="rev">★★★★★<p>“Looks even better in real life. Would definitely order again.”</p><b>Verified Buyer</b></blockquote>
+<blockquote class="rev">★★★★☆<p>“Very happy with it. Customer service replied within a day when I had a question.”</p><b>Verified Buyer</b></blockquote></div></section>
 <section class="wrap"><h2>You May Also Like</h2><div class="grid"><article class="card"><span class="badge">Bestseller</span><a href="../produkte/vorratsdosen.html"><img src="../images/vorratsdosen.jpg" alt="Airtight Glass Storage Jars with Bamboo Lids – Set of 6" loading="lazy"></a>
 <div class="cbody"><span class="cat">Kitchen</span><h3><a href="../produkte/vorratsdosen.html">Airtight Glass Storage Jars with Bamboo Lids – Set of 6</a></h3>
 <div class="stars">★★★★★ <span>4.8</span></div>
@@ -27,13 +35,18 @@
 <div class="cbody"><span class="cat">Kitchen</span><h3><a href="../produkte/schneidebrett.html">Bamboo Cutting Board Set – 3 Sizes</a></h3>
 <div class="stars">★★★★★ <span>4.8</span></div>
 <div class="price">€19.99 <s>€27.99</s></div><p class="small">incl. VAT, plus shipping</p>
-<button class="btn full" onclick="addToCart('schneidebrett')">Add to Cart</button></div></article></div></section>
+<button class="btn full" onclick="addToCart('schneidebrett')">Add to Cart</button></div></article><article class="card"><span class="badge">Premium</span><a href="../produkte/dinnerware.html"><img src="../images/dinnerware.jpg" alt="Ceramic Stoneware Dinner Set – 12 Pieces" loading="lazy"></a>
+<div class="cbody"><span class="cat">Kitchen</span><h3><a href="../produkte/dinnerware.html">Ceramic Stoneware Dinner Set – 12 Pieces</a></h3>
+<div class="stars">★★★★★ <span>4.8</span></div>
+<div class="price">€49.99 <s>€69.99</s></div><p class="small">incl. VAT, plus shipping</p>
+<button class="btn full" onclick="addToCart('dinnerware')">Add to Cart</button></div></article></div></section>
 <footer><div class="fgrid">
 <div><div class="logo light">NEX<span>MONTRIX</span></div><p>Products for kitchen, home and organisation – chosen for everyday life, shipped across Europe.</p></div>
 <div><h4>Shop</h4><a href="../shop.html">All Products</a><a href="../shop.html">Kitchen</a><a href="../shop.html">Storage</a><a href="../shop.html">Home</a></div>
-<div><h4>Service</h4><a href="../versand.html">Shipping &amp; Delivery</a><a href="../widerruf.html">Returns &amp; Refunds</a><a href="../kontakt.html">Contact</a></div>
+<div><h4>Service</h4><a href="../versand.html">Shipping &amp; Delivery</a><a href="../widerruf.html">Returns &amp; Refunds</a><a href="../track.html">Track Your Order</a><a href="../faq.html">FAQ</a><a href="../about.html">About Us</a><a href="../kontakt.html">Contact</a></div>
 <div><h4>Rechtliches</h4><a href="../impressum.html">Imprint</a><a href="../datenschutz.html">Privacy Policy</a><a href="../agb.html">Terms &amp; Conditions</a></div>
-</div><div class="fbot">© 2026 NEXMONTRIX LTD · Registered in England and Wales, Company No. 17585075 · All prices in euros (€), incl. VAT, plus shipping.</div></footer>
+</div><div class="newsletter"><h4>Get 10% off your first order</h4><p>Join our newsletter for new products and exclusive offers. No spam, unsubscribe anytime.</p><form onsubmit="event.preventDefault();this.innerHTML='<b>Thank you! Your code: WELCOME10</b>';"><input type="email" required placeholder="Your email address"><button type="submit">Subscribe</button></form></div>
+<div class="fbot">© 2026 NEXMONTRIX LTD · Registered in England and Wales, Company No. 17585075 · All prices in euros (€), incl. VAT, plus shipping.</div></footer>
 <div id="cartDrawer" class="drawer"><div class="dhead"><h3>Your Cart</h3><button onclick="closeCart()">✕</button></div>
 <div id="cartItems"></div><div class="dfoot"><div class="row"><span>Subtotal</span><b id="cartTotal">0,00 €</b></div>
 <p class="small">plus €4.99 shipping · free over €49</p>
