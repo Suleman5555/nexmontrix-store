@@ -8,13 +8,13 @@ function cartSum(){const c=getCart();return Object.keys(c).reduce((s,k)=>s+PRODU
 function updateCount(){const c=getCart();const n=Object.values(c).reduce((a,b)=>a+b,0);const el=document.getElementById('cartCount');if(el)el.textContent=n;}
 function renderCart(){const c=getCart();const box=document.getElementById('cartItems');if(!box)return;
 const keys=Object.keys(c);
-box.innerHTML=keys.length?keys.map(k=>'<div class="citem"><img src="'+ROOT+'images/'+PRODUCTS[k].img+'"><div><b>'+PRODUCTS[k].name+'</b><div class="qty"><button onclick="setQty(\''+k+'\','+(c[k]-1)+')">−</button><span>'+c[k]+'</span><button onclick="setQty(\''+k+'\','+(c[k]+1)+')">+</button></div></div><b>'+eur(PRODUCTS[k].price*c[k])+'</b></div>').join(''):'<p class="small" style="padding:16px">Your Cart ist leer.</p>';
+box.innerHTML=keys.length?keys.map(k=>'<div class="citem"><img src="'+ROOT+'images/'+PRODUCTS[k].img+'"><div><b>'+PRODUCTS[k].name+'</b><div class="qty"><button onclick="setQty(\''+k+'\','+(c[k]-1)+')">−</button><span>'+c[k]+'</span><button onclick="setQty(\''+k+'\','+(c[k]+1)+')">+</button></div></div><b>'+eur(PRODUCTS[k].price*c[k])+'</b></div>').join(''):'<p class="small" style="padding:16px">Your cart is empty.</p>';
 document.getElementById('cartTotal').textContent=eur(cartSum());}
 function openCart(){renderCart();document.getElementById('cartDrawer').classList.add('open');document.getElementById('overlay').style.display='block';}
 function closeCart(){document.getElementById('cartDrawer').classList.remove('open');document.getElementById('overlay').style.display='none';}
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
 function renderCheckout(){const c=getCart();const keys=Object.keys(c);const box=document.getElementById('coItems');if(!box)return;
-box.innerHTML=keys.length?keys.map(k=>'<div class="row"><span>'+c[k]+' × '+PRODUCTS[k].name+'</span><b>'+eur(PRODUCTS[k].price*c[k])+'</b></div>').join(''):'<p>Your Cart ist leer.</p>';
+box.innerHTML=keys.length?keys.map(k=>'<div class="row"><span>'+c[k]+' × '+PRODUCTS[k].name+'</span><b>'+eur(PRODUCTS[k].price*c[k])+'</b></div>').join(''):'<p>Your cart is empty.</p>';
 const sub=cartSum();const ship=sub===0?0:(sub>=49?0:4.99);
 document.getElementById('coSub').textContent=eur(sub);
 document.getElementById('coShip').textContent=ship===0?'Free':eur(ship);

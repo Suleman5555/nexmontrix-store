@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orders Admin | NEXMONTRIX</title><meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="styles.css"></head><body>
+<section class="wrap narrow"><h1 class="page">Orders Admin</h1>
+<p class="sub">Enter your admin key to view orders and download them as an Excel file.</p>
+<form class="trackform" id="adminForm"><input id="adminKey" type="password" required placeholder="Admin key" autocomplete="current-password">
+<button class="btn" type="submit">View Orders</button>
+<button class="btn ghost" type="button" id="dlBtn">Download Excel (.xlsx)</button></form>
+<p id="adminMsg"></p><div id="ordersBox"></div></section>
+<script>
+const key=()=>document.getElementById('adminKey').value.trim();
+document.getElementById('dlBtn').onclick=()=>{if(!key()){alert('Enter admin key first');return;}
+location.href='/api/orders?format=xlsx&key='+encodeURIComponent(key());};
+document.getElementById('adminForm').onsubmit=async e=>{e.preventDefault();
+const msg=document.getElementById('adminMsg');msg.textContent='Loading...';
+try{const r=await fetch('/api/orders?key='+encodeURIComponent(key()));const out=await r.json();
+if(!r.ok)throw new Error(out.error||'Failed');
+msg.textContent=out.count+' order(s) found.';
+document.getElementById('ordersBox').innerHTML=out.orders.map(o=>
+'<div style="border:1px solid #e7e1d5;border-radius:14px;padding:16px;margin:12px 0"><b>'+o.orderId+'</b> · '+String(o.date).replace('T',' ').slice(0,19)+'<br>'+
+(o.customer.firstName+' '+o.customer.lastName)+' · '+o.customer.email+' · '+(o.customer.phone||'')+'<br>'+
+o.customer.street+', '+o.customer.postcode+' '+o.customer.city+', '+o.customer.country+'<br>'+
+o.itemsText+'<br><b>Total: €'+Number(o.total).toFixed(2)+'</b> · '+o.status+'</div>').join('')||'<p>No orders yet.</p>';
+}catch(ex){msg.textContent=ex.message;}};
+</script></body></html>

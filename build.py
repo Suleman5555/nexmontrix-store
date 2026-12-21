@@ -35,7 +35,7 @@ FOOT="""<footer><div class="fgrid">
 <div><div class="logo light">NEX<span>MONTRIX</span></div><p>Products for kitchen, home and organisation – chosen for everyday life, shipped across Europe.</p></div>
 <div><h4>Shop</h4><a href="{root}shop.html">All Products</a><a href="{root}shop.html">Kitchen</a><a href="{root}shop.html">Storage</a><a href="{root}shop.html">Home</a></div>
 <div><h4>Service</h4><a href="{root}versand.html">Shipping &amp; Delivery</a><a href="{root}widerruf.html">Returns &amp; Refunds</a><a href="{root}track.html">Track Your Order</a><a href="{root}faq.html">FAQ</a><a href="{root}about.html">About Us</a><a href="{root}kontakt.html">Contact</a></div>
-<div><h4>Rechtliches</h4><a href="{root}impressum.html">Imprint</a><a href="{root}datenschutz.html">Privacy Policy</a><a href="{root}agb.html">Terms &amp; Conditions</a></div>
+<div><h4>Legal</h4><a href="{root}impressum.html">Imprint</a><a href="{root}datenschutz.html">Privacy Policy</a><a href="{root}agb.html">Terms &amp; Conditions</a></div>
 </div><div class="newsletter"><h4>Get 10% off your first order</h4><p>Join our newsletter for new products and exclusive offers. No spam, unsubscribe anytime.</p><form onsubmit="event.preventDefault();this.innerHTML='<b>Thank you! Your code: WELCOME10</b>';"><input type="email" required placeholder="Your email address"><button type="submit">Subscribe</button></form></div>
 <div class="fbot">© 2026 NEXMONTRIX LTD · Registered in England and Wales, Company No. 17585075 · All prices in euros (€), incl. VAT, plus shipping.</div></footer>
 <div id="cartDrawer" class="drawer"><div class="dhead"><h3>Your Cart</h3><button onclick="closeCart()">✕</button></div>
@@ -105,7 +105,7 @@ for p in PRODUCTS:
 <p class="small">SKU: NX-{p['slug'].upper()[:12]} · Category: {p['cat']} · Brand: NEXMONTRIX</p>
 <label>Quantity <select id="qty"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
 <button class="btn big full" onclick="addToCart('{p['slug']}',parseInt(document.getElementById('qty').value))">Add to Cart</button>
-<div class="trust col"><span>✓ Free shipping over €49</span><span>✓ 30-day returnsrecht</span><span>✓ Payment by bank transfer</span></div>
+<div class="trust col"><span>✓ Free shipping over €49</span><span>✓ 30-day returns</span><span>✓ Payment by bank transfer</span></div>
 </div></section>
 <section class="wrap narrow"><h2>Product Details</h2>
 <table class="specs"><tr><th>Brand</th><td>NEXMONTRIX</td></tr><tr><th>Product</th><td>{p['name']}</td></tr><tr><th>Category</th><td>{p['cat']}</td></tr><tr><th>SKU</th><td>NX-{p['slug'].upper()[:12]}</td></tr><tr><th>Price</th><td>{eur(p['price'])} incl. VAT</td></tr><tr><th>Availability</th><td>In stock, ready to ship</td></tr><tr><th>Delivery</th><td>2–4 business days across Europe, €4.99 shipping, free over €49</td></tr><tr><th>Returns</th><td>30-day returns, refund within 14 days of receipt</td></tr><tr><th>Payment</th><td>Bank transfer (prepayment), details by email</td></tr></table>
@@ -120,23 +120,29 @@ for p in PRODUCTS:
 checkout=HEAD.format(title="Checkout",desc="Complete your order.",root="")+"""
 <section class="wrap"><h1 class="page">Checkout</h1><div class="checkout">
 <form id="coForm"><h3>Delivery Address</h3>
-<div class="frow"><input required placeholder="First name"><input required placeholder="Last name"></div>
-<input required placeholder="Street and house number"><div class="frow"><input required placeholder="PLZ" pattern="[0-9]{5}"><input required placeholder="City"></div>
-<input required type="email" placeholder="Email address"><input placeholder="Phone (optional)">
+<div class="frow"><input required name="firstName" placeholder="First name"><input required name="lastName" placeholder="Last name"></div>
+<input required name="street" placeholder="Street and house number"><div class="frow"><input required name="postcode" placeholder="Postcode / ZIP"><input required name="city" placeholder="City"></div><input required name="country" placeholder="Country">
+<input required name="email" type="email" placeholder="Email address"><input name="phone" placeholder="Phone (optional)">
 <h3>Payment Method</h3><label class="pay"><input type="radio" name="pay" checked> <b>Bank Transfer (prepayment)</b><br><span class="small">You will receive our bank details by email. Your order ships once payment is received.</span></label>
 <label class="check"><input type="checkbox" required> I have read and accept the <a href="agb.html">Terms &amp; Conditions</a> and the <a href="widerruf.html">Returns Policy</a>.</label>
-<button class="btn big full" type="submit">Place Order</button></form>
+<input name="discountCode" placeholder="Discount code (optional)"><p id="coError" style="color:#b00020"></p><button class="btn big full" type="submit" id="coBtn">Place Order</button></form>
 <aside class="summary"><h3>Order Summary</h3><div id="coItems"></div>
 <div class="row"><span>Subtotal</span><b id="coSub">–</b></div>
 <div class="row"><span>Shipping</span><b id="coShip">–</b></div>
 <div class="row total"><span>Total (incl. VAT)</span><b id="coTotal">–</b></div></aside></div>
 <div id="coDone" class="done" style="display:none"><h2>Thank You for Your Order!</h2><p id="coMsg"></p><a class="btn" href="shop.html">Continue Shopping</a></div></section>
 <script>document.addEventListener('DOMContentLoaded',renderCheckout);
-document.getElementById('coForm').addEventListener('submit',e=>{e.preventDefault();
-const nr='NX-'+Math.floor(100000+Math.random()*900000);
+document.getElementById('coForm').addEventListener('submit',async e=>{e.preventDefault();
+const btn=document.getElementById('coBtn');const err=document.getElementById('coError');err.textContent='';
+const cart=getCart();if(!Object.keys(cart).length){err.textContent='Your cart is empty.';return;}
+btn.disabled=true;btn.textContent='Saving your order...';
+const data=Object.fromEntries(new FormData(e.target).entries());data.cart=cart;
+try{const r=await fetch('/api/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+const out=await r.json();if(!r.ok)throw new Error(out.error||'Order failed');
 document.querySelector('.checkout').style.display='none';document.getElementById('coDone').style.display='block';
-document.getElementById('coMsg').textContent='Your order number is '+nr+'. You will shortly receive an email with your order confirmation and our bank details for the transfer.';
-localStorage.removeItem('nx_cart');updateCount();});</script>
+document.getElementById('coMsg').textContent='Your order number is '+out.orderId+'. Total: €'+out.total.toFixed(2)+'. We will email you the bank details for payment. Your order ships once payment is received.';
+localStorage.removeItem('nx_cart');updateCount();}
+catch(ex){err.textContent=ex.message;btn.disabled=false;btn.textContent='Place Order';}});</script>
 """+FOOT.format(root="")
 open("checkout.html","w").write(checkout)
 
@@ -166,13 +172,13 @@ function cartSum(){const c=getCart();return Object.keys(c).reduce((s,k)=>s+PRODU
 function updateCount(){const c=getCart();const n=Object.values(c).reduce((a,b)=>a+b,0);const el=document.getElementById('cartCount');if(el)el.textContent=n;}
 function renderCart(){const c=getCart();const box=document.getElementById('cartItems');if(!box)return;
 const keys=Object.keys(c);
-box.innerHTML=keys.length?keys.map(k=>'<div class="citem"><img src="'+ROOT+'images/'+PRODUCTS[k].img+'"><div><b>'+PRODUCTS[k].name+'</b><div class="qty"><button onclick="setQty(\\''+k+'\\','+(c[k]-1)+')">−</button><span>'+c[k]+'</span><button onclick="setQty(\\''+k+'\\','+(c[k]+1)+')">+</button></div></div><b>'+eur(PRODUCTS[k].price*c[k])+'</b></div>').join(''):'<p class="small" style="padding:16px">Your Cart ist leer.</p>';
+box.innerHTML=keys.length?keys.map(k=>'<div class="citem"><img src="'+ROOT+'images/'+PRODUCTS[k].img+'"><div><b>'+PRODUCTS[k].name+'</b><div class="qty"><button onclick="setQty(\\''+k+'\\','+(c[k]-1)+')">−</button><span>'+c[k]+'</span><button onclick="setQty(\\''+k+'\\','+(c[k]+1)+')">+</button></div></div><b>'+eur(PRODUCTS[k].price*c[k])+'</b></div>').join(''):'<p class="small" style="padding:16px">Your cart is empty.</p>';
 document.getElementById('cartTotal').textContent=eur(cartSum());}
 function openCart(){renderCart();document.getElementById('cartDrawer').classList.add('open');document.getElementById('overlay').style.display='block';}
 function closeCart(){document.getElementById('cartDrawer').classList.remove('open');document.getElementById('overlay').style.display='none';}
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
 function renderCheckout(){const c=getCart();const keys=Object.keys(c);const box=document.getElementById('coItems');if(!box)return;
-box.innerHTML=keys.length?keys.map(k=>'<div class="row"><span>'+c[k]+' × '+PRODUCTS[k].name+'</span><b>'+eur(PRODUCTS[k].price*c[k])+'</b></div>').join(''):'<p>Your Cart ist leer.</p>';
+box.innerHTML=keys.length?keys.map(k=>'<div class="row"><span>'+c[k]+' × '+PRODUCTS[k].name+'</span><b>'+eur(PRODUCTS[k].price*c[k])+'</b></div>').join(''):'<p>Your cart is empty.</p>';
 const sub=cartSum();const ship=sub===0?0:(sub>=49?0:4.99);
 document.getElementById('coSub').textContent=eur(sub);
 document.getElementById('coShip').textContent=ship===0?'Free':eur(ship);

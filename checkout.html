@@ -12,28 +12,34 @@
 
 <section class="wrap"><h1 class="page">Checkout</h1><div class="checkout">
 <form id="coForm"><h3>Delivery Address</h3>
-<div class="frow"><input required placeholder="First name"><input required placeholder="Last name"></div>
-<input required placeholder="Street and house number"><div class="frow"><input required placeholder="PLZ" pattern="[0-9]{5}"><input required placeholder="City"></div>
-<input required type="email" placeholder="Email address"><input placeholder="Phone (optional)">
+<div class="frow"><input required name="firstName" placeholder="First name"><input required name="lastName" placeholder="Last name"></div>
+<input required name="street" placeholder="Street and house number"><div class="frow"><input required name="postcode" placeholder="Postcode / ZIP"><input required name="city" placeholder="City"></div><input required name="country" placeholder="Country">
+<input required name="email" type="email" placeholder="Email address"><input name="phone" placeholder="Phone (optional)">
 <h3>Payment Method</h3><label class="pay"><input type="radio" name="pay" checked> <b>Bank Transfer (prepayment)</b><br><span class="small">You will receive our bank details by email. Your order ships once payment is received.</span></label>
 <label class="check"><input type="checkbox" required> I have read and accept the <a href="agb.html">Terms &amp; Conditions</a> and the <a href="widerruf.html">Returns Policy</a>.</label>
-<button class="btn big full" type="submit">Place Order</button></form>
+<input name="discountCode" placeholder="Discount code (optional)"><p id="coError" style="color:#b00020"></p><button class="btn big full" type="submit" id="coBtn">Place Order</button></form>
 <aside class="summary"><h3>Order Summary</h3><div id="coItems"></div>
 <div class="row"><span>Subtotal</span><b id="coSub">–</b></div>
 <div class="row"><span>Shipping</span><b id="coShip">–</b></div>
 <div class="row total"><span>Total (incl. VAT)</span><b id="coTotal">–</b></div></aside></div>
 <div id="coDone" class="done" style="display:none"><h2>Thank You for Your Order!</h2><p id="coMsg"></p><a class="btn" href="shop.html">Continue Shopping</a></div></section>
 <script>document.addEventListener('DOMContentLoaded',renderCheckout);
-document.getElementById('coForm').addEventListener('submit',e=>{e.preventDefault();
-const nr='NX-'+Math.floor(100000+Math.random()*900000);
+document.getElementById('coForm').addEventListener('submit',async e=>{e.preventDefault();
+const btn=document.getElementById('coBtn');const err=document.getElementById('coError');err.textContent='';
+const cart=getCart();if(!Object.keys(cart).length){err.textContent='Your cart is empty.';return;}
+btn.disabled=true;btn.textContent='Saving your order...';
+const data=Object.fromEntries(new FormData(e.target).entries());data.cart=cart;
+try{const r=await fetch('/api/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+const out=await r.json();if(!r.ok)throw new Error(out.error||'Order failed');
 document.querySelector('.checkout').style.display='none';document.getElementById('coDone').style.display='block';
-document.getElementById('coMsg').textContent='Your order number is '+nr+'. You will shortly receive an email with your order confirmation and our bank details for the transfer.';
-localStorage.removeItem('nx_cart');updateCount();});</script>
+document.getElementById('coMsg').textContent='Your order number is '+out.orderId+'. Total: €'+out.total.toFixed(2)+'. We will email you the bank details for payment. Your order ships once payment is received.';
+localStorage.removeItem('nx_cart');updateCount();}
+catch(ex){err.textContent=ex.message;btn.disabled=false;btn.textContent='Place Order';}});</script>
 <footer><div class="fgrid">
 <div><div class="logo light">NEX<span>MONTRIX</span></div><p>Products for kitchen, home and organisation – chosen for everyday life, shipped across Europe.</p></div>
 <div><h4>Shop</h4><a href="shop.html">All Products</a><a href="shop.html">Kitchen</a><a href="shop.html">Storage</a><a href="shop.html">Home</a></div>
 <div><h4>Service</h4><a href="versand.html">Shipping &amp; Delivery</a><a href="widerruf.html">Returns &amp; Refunds</a><a href="track.html">Track Your Order</a><a href="faq.html">FAQ</a><a href="about.html">About Us</a><a href="kontakt.html">Contact</a></div>
-<div><h4>Rechtliches</h4><a href="impressum.html">Imprint</a><a href="datenschutz.html">Privacy Policy</a><a href="agb.html">Terms &amp; Conditions</a></div>
+<div><h4>Legal</h4><a href="impressum.html">Imprint</a><a href="datenschutz.html">Privacy Policy</a><a href="agb.html">Terms &amp; Conditions</a></div>
 </div><div class="newsletter"><h4>Get 10% off your first order</h4><p>Join our newsletter for new products and exclusive offers. No spam, unsubscribe anytime.</p><form onsubmit="event.preventDefault();this.innerHTML='<b>Thank you! Your code: WELCOME10</b>';"><input type="email" required placeholder="Your email address"><button type="submit">Subscribe</button></form></div>
 <div class="fbot">© 2026 NEXMONTRIX LTD · Registered in England and Wales, Company No. 17585075 · All prices in euros (€), incl. VAT, plus shipping.</div></footer>
 <div id="cartDrawer" class="drawer"><div class="dhead"><h3>Your Cart</h3><button onclick="closeCart()">✕</button></div>
