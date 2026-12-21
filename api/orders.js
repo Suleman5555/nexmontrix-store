@@ -4,7 +4,7 @@ import ExcelJS from 'exceljs';
 // Admin-only: list orders as JSON, or download them as an Excel (.xlsx) file.
 // Usage: /api/orders?key=ADMIN_KEY            -> JSON list
 //        /api/orders?key=ADMIN_KEY&format=xlsx -> Excel download
-export default async function handler(request) {
+export async function GET(request) {
   const url = new URL(request.url);
   const key = url.searchParams.get('key') || '';
   if (!process.env.ADMIN_KEY || key !== process.env.ADMIN_KEY) {
