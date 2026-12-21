@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edelstahl Trinkflasche 750 ml – Salbeigrün | NEXMONTRIX</title>
+<meta name="description" content="Doppelwandige Edelstahl-Trinkflasche, die Getränke stundenlang kalt oder warm hält. Auslaufsicher, geschmacksneutral und perfekt für Büro, Sport und unterwegs.">
+<link rel="icon" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css"></head><body>
+<div class="topbar">Kostenloser Versand ab 49 € &nbsp;·&nbsp; Lieferung innerhalb Deutschlands in 2–4 Werktagen &nbsp;·&nbsp; 30 Tage Rückgaberecht</div>
+<header><a class="logo" href="../index.html">NEX<span>MONTRIX</span></a>
+<nav><a href="../index.html">Start</a><a href="../shop.html">Shop</a><a href="../index.html#vorteile">Vorteile</a><a href="../kontakt.html">Kontakt</a></nav>
+<button class="cartbtn" onclick="openCart()">Warenkorb <span id="cartCount">0</span></button></header>
+
+<section class="wrap product"><div><img class="pimg" src="../images/trinkflasche.jpg" alt="Edelstahl Trinkflasche 750 ml – Salbeigrün"></div>
+<div><span class="cat">Unterwegs</span><h1>Edelstahl Trinkflasche 750 ml – Salbeigrün</h1><div class="stars">★★★★★ <span>4,8 · über 120 Bewertungen</span></div>
+<div class="price big-price">16,99 € <s>22,99 €</s></div>
+<p class="small">inkl. gesetzlicher MwSt., zzgl. <a href="../versand.html">Versandkosten</a> · <span class="stock">● Auf Lager</span> · Lieferzeit 2–4 Werktage</p>
+<p>Doppelwandige Edelstahl-Trinkflasche, die Getränke stundenlang kalt oder warm hält. Auslaufsicher, geschmacksneutral und perfekt für Büro, Sport und unterwegs.</p><ul class="feats"><li>✓ 750 ml Fassungsvermögen</li><li>✓ Hält bis zu 24 Std. kalt / 12 Std. warm</li><li>✓ Auslaufsicherer Schraubverschluss</li><li>✓ BPA-frei und geschmacksneutral</li></ul>
+<label>Menge <select id="qty"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<button class="btn big full" onclick="addToCart('trinkflasche',parseInt(document.getElementById('qty').value))">In den Warenkorb</button>
+<div class="trust col"><span>✓ Kostenloser Versand ab 49 €</span><span>✓ 30 Tage Rückgaberecht</span><span>✓ Zahlung per Vorkasse (Überweisung)</span></div>
+</div></section>
+<section class="wrap"><h2>Das könnte Ihnen auch gefallen</h2><div class="grid"><article class="card"><span class="badge">Nachhaltig</span><a href="../produkte/einkaufstaschen.html"><img src="../images/einkaufstaschen.jpg" alt="Baumwoll-Einkaufstaschen – 3er-Set" loading="lazy"></a>
+<div class="cbody"><span class="cat">Unterwegs</span><h3><a href="../produkte/einkaufstaschen.html">Baumwoll-Einkaufstaschen – 3er-Set</a></h3>
+<div class="stars">★★★★★ <span>4,8</span></div>
+<div class="price">14,99 € <s>19,99 €</s></div><p class="small">inkl. MwSt., zzgl. Versand</p>
+<button class="btn full" onclick="addToCart('einkaufstaschen')">In den Warenkorb</button></div></article></div></section>
+<footer><div class="fgrid">
+<div><div class="logo light">NEX<span>MONTRIX</span></div><p>Produkte für Küche, Haushalt und Ordnung – ausgewählt für den Alltag in Deutschland.</p></div>
+<div><h4>Shop</h4><a href="../shop.html">Alle Produkte</a><a href="../shop.html">Küche</a><a href="../shop.html">Ordnung</a><a href="../shop.html">Haushalt</a></div>
+<div><h4>Service</h4><a href="../versand.html">Versand &amp; Lieferung</a><a href="../widerruf.html">Widerrufsrecht</a><a href="../kontakt.html">Kontakt</a></div>
+<div><h4>Rechtliches</h4><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutz</a><a href="../agb.html">AGB</a></div>
+</div><div class="fbot">© 2026 NEXMONTRIX · Alle Preise inkl. gesetzlicher MwSt., zzgl. Versandkosten.</div></footer>
+<div id="cartDrawer" class="drawer"><div class="dhead"><h3>Ihr Warenkorb</h3><button onclick="closeCart()">✕</button></div>
+<div id="cartItems"></div><div class="dfoot"><div class="row"><span>Zwischensumme</span><b id="cartTotal">0,00 €</b></div>
+<p class="small">zzgl. 4,99 € Versand · kostenlos ab 49 €</p>
+<a class="btn full" href="../checkout.html">Zur Kasse</a></div></div>
+<div id="overlay" onclick="closeCart()"></div><div id="toast"></div>
+<script>const ROOT="../";</script><script src="../cart.js"></script></body></html>
