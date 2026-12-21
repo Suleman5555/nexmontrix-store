@@ -10,6 +10,10 @@ PRODUCTS=[
  dict(slug="einkaufstaschen",name="Cotton Shopping Tote Bags – Set of 3",cat="On the Go",price=14.99,old=19.99,img="einkaufstaschen.jpg",badge="Eco",desc="Three sturdy shopping bags made from natural cotton with long handles. Strong, washable and the sustainable alternative to plastic bags.",features=["3 bags made from 100% cotton","Long shoulder handles","Holds up to 15 kg","Washable and reusable"]),
  dict(slug="backmatte",name="Silicone Baking Mats – Set of 2",cat="Kitchen",price=13.99,old=18.99,img="backmatte.jpg",badge="",desc="Two reusable silicone baking mats instead of baking paper. Non-stick, heat-resistant and easy to clean – for croissants, cookies and pizza.",features=["2 mats, fit standard baking trays","Non-stick – no greasing needed","Heat-resistant up to 230 °C","Dishwasher safe"]),
  dict(slug="kleiderbuegel",name="Space-Saving Velvet Hangers – Set of 20",cat="Storage",price=17.99,old=24.99,img="kleiderbuegel.jpg",badge="",desc="Twenty ultra-slim velvet hangers that hold clothes securely and save up to 50% wardrobe space. For shirts, dresses, blouses and trousers.",features=["20 hangers in black","Non-slip velvet surface","Ultra-slim – saves wardrobe space","Swivel metal hook"]),
+ dict(slug="dinnerware",name="Ceramic Stoneware Dinner Set – 12 Pieces",cat="Kitchen",price=49.99,old=69.99,img="dinnerware.jpg",badge="Premium",desc="A timeless 12-piece stoneware dinner set for four people in a warm matte cream finish. Dinner plates, side plates and bowls that turn everyday meals and dinner parties into something special.",features=["12 pieces: 4 dinner plates, 4 side plates, 4 bowls","Durable glazed stoneware","Dishwasher and microwave safe","Stackable, space-saving design"]),
+ dict(slug="towels",name="Luxury Cotton Towel Set – 6 Pieces",cat="Home",price=34.99,old=47.99,img="towels.jpg",badge="",desc="Six plush, highly absorbent cotton towels in white, sage and beige. Soft on skin, quick-drying and made to keep their shape wash after wash.",features=["6 towels: bath, hand and guest sizes","100% premium cotton, 550 GSM","Highly absorbent and quick-drying","Machine washable at 60 °C"]),
+ dict(slug="desk-organizer",name="Bamboo Desk Organizer with Drawer",cat="Storage",price=22.99,old=31.99,img="desk-organizer.jpg",badge="New",desc="Keep your workspace calm and clutter-free. This bamboo desk organizer holds pens, notebooks, phone and small essentials in dedicated compartments with a smooth-gliding drawer.",features=["Multiple compartments plus drawer","Natural bamboo with smooth finish","Phone and tablet stand slot","Perfect for home office and study"]),
+ dict(slug="lunch-bag",name="Insulated Lunch Bag – Leak-Proof, 10 L",cat="On the Go",price=18.99,old=25.99,img="lunch-bag.jpg",badge="",desc="A stylish insulated lunch bag that keeps food fresh for hours. Leak-proof lining, roomy 10-litre interior and an adjustable shoulder strap for work, school and picnics.",features=["10 L capacity, fits containers and bottle","Insulated, leak-proof lining","Adjustable shoulder strap","Easy-clean interior"]),
 ]
 
 def eur(p): return "€"+f"{p:.2f}"
@@ -23,16 +27,17 @@ HEAD="""<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
 <link rel="stylesheet" href="{root}styles.css"></head><body>
 <div class="topbar">Free shipping on orders over €49 &nbsp;·&nbsp; Fast delivery across Europe in 2–4 business days &nbsp;·&nbsp; 30-day returns</div>
 <header><a class="logo" href="{root}index.html">NEX<span>MONTRIX</span></a>
-<nav><a href="{root}index.html">Home</a><a href="{root}shop.html">Shop</a><a href="{root}index.html#vorteile">Why Us</a><a href="{root}kontakt.html">Contact</a></nav>
+<nav><a href="{root}index.html">Home</a><a href="{root}shop.html">Shop</a><a href="{root}index.html#vorteile">Why Us</a><a href="{root}about.html">About Us</a><a href="{root}faq.html">FAQ</a><a href="{root}kontakt.html">Contact</a></nav>
 <button class="cartbtn" onclick="openCart()">Cart <span id="cartCount">0</span></button></header>
 """
 
 FOOT="""<footer><div class="fgrid">
 <div><div class="logo light">NEX<span>MONTRIX</span></div><p>Products for kitchen, home and organisation – chosen for everyday life, shipped across Europe.</p></div>
 <div><h4>Shop</h4><a href="{root}shop.html">All Products</a><a href="{root}shop.html">Kitchen</a><a href="{root}shop.html">Storage</a><a href="{root}shop.html">Home</a></div>
-<div><h4>Service</h4><a href="{root}versand.html">Shipping &amp; Delivery</a><a href="{root}widerruf.html">Returns &amp; Refunds</a><a href="{root}kontakt.html">Contact</a></div>
+<div><h4>Service</h4><a href="{root}versand.html">Shipping &amp; Delivery</a><a href="{root}widerruf.html">Returns &amp; Refunds</a><a href="{root}track.html">Track Your Order</a><a href="{root}faq.html">FAQ</a><a href="{root}about.html">About Us</a><a href="{root}kontakt.html">Contact</a></div>
 <div><h4>Rechtliches</h4><a href="{root}impressum.html">Imprint</a><a href="{root}datenschutz.html">Privacy Policy</a><a href="{root}agb.html">Terms &amp; Conditions</a></div>
-</div><div class="fbot">© 2026 NEXMONTRIX LTD · Registered in England and Wales, Company No. 17585075 · All prices in euros (€), incl. VAT, plus shipping.</div></footer>
+</div><div class="newsletter"><h4>Get 10% off your first order</h4><p>Join our newsletter for new products and exclusive offers. No spam, unsubscribe anytime.</p><form onsubmit="event.preventDefault();this.innerHTML='<b>Thank you! Your code: WELCOME10</b>';"><input type="email" required placeholder="Your email address"><button type="submit">Subscribe</button></form></div>
+<div class="fbot">© 2026 NEXMONTRIX LTD · Registered in England and Wales, Company No. 17585075 · All prices in euros (€), incl. VAT, plus shipping.</div></footer>
 <div id="cartDrawer" class="drawer"><div class="dhead"><h3>Your Cart</h3><button onclick="closeCart()">✕</button></div>
 <div id="cartItems"></div><div class="dfoot"><div class="row"><span>Subtotal</span><b id="cartTotal">0,00 €</b></div>
 <p class="small">plus €4.99 shipping · free over €49</p>
@@ -76,10 +81,11 @@ open("index.html","w").write(home)
 shop=HEAD.format(title="Shop",desc="All NEXMONTRIX products for kitchen, home and organisation. Prices in euros.",root="")+f"""
 <section class="wrap"><h1 class="page">Shop</h1><p class="sub">All products at a glance. All prices in euros (€), incl. VAT, plus €4.99 shipping (free over €49).</p>
 <div class="filters"><button class="fbtn active" onclick="filterCat('Alle',this)">All</button><button class="fbtn" onclick="filterCat('Kitchen',this)">Kitchen</button><button class="fbtn" onclick="filterCat('Storage',this)">Storage</button><button class="fbtn" onclick="filterCat('Home',this)">Home</button><button class="fbtn" onclick="filterCat('On the Go',this)">On the Go</button></div>
+<div class="shop-tools"><input id="searchBox" type="search" placeholder="Search products..." oninput="applyShop()"><select id="sortBox" onchange="applyShop()"><option value="">Sort: Featured</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option><option value="name">Name A–Z</option></select></div>
 <div class="grid" id="shopGrid">{cards}</div></section>
 <script>const CATS={json.dumps({p['slug']:p['cat'] for p in PRODUCTS})};
-function filterCat(c,btn){{document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
-document.querySelectorAll('#shopGrid .card').forEach(card=>{{const slug=card.querySelector('button').getAttribute('onclick').match(/'([^']+)'/)[1];card.style.display=(c==='Alle'||CATS[slug]===c)?'':'none';}});}}</script>
+let CURCAT='Alle';function filterCat(c,btn){{CURCAT=c;document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');applyShop();}}function applyShop(){{const q=(document.getElementById('searchBox').value||'').toLowerCase();const sort=document.getElementById('sortBox').value;const grid=document.getElementById('shopGrid');const cards=[...grid.children];cards.sort((a,b)=>{{const pa=parseFloat(a.querySelector('.price').textContent.replace('€',''));const pb=parseFloat(b.querySelector('.price').textContent.replace('€',''));if(sort==='low')return pa-pb;if(sort==='high')return pb-pa;if(sort==='name')return a.querySelector('h3').textContent.localeCompare(b.querySelector('h3').textContent);return 0;}});cards.forEach(c=>grid.appendChild(c));const c=CURCAT;
+document.querySelectorAll('#shopGrid .card').forEach(card=>{{const slug=card.querySelector('button').getAttribute('onclick').match(/'([^']+)'/)[1];card.style.display=((c==='Alle'||CATS[slug]===c)&&card.textContent.toLowerCase().includes(q))?'':'none';}});}}</script>
 """+FOOT.format(root="")
 open("shop.html","w").write(shop)
 
@@ -90,15 +96,23 @@ for p in PRODUCTS:
     rel="".join(card(q,root="../") for q in related[:3])
     feats="".join(f"<li>✓ {f}</li>" for f in p["features"])
     page=HEAD.format(title=p["name"],desc=p["desc"],root="../")+f"""
-<section class="wrap product"><div><img class="pimg" src="../images/{p['img']}" alt="{html.escape(p['name'])}"></div>
+<section class="wrap product"><div><img class="pimg" id="mainImg" src="../images/{p['img']}" alt="{html.escape(p['name'])}">
+<div class="thumbs"><img src="../images/{p['img']}" onclick="document.getElementById('mainImg').src=this.src"><img src="../images/{related[0]['img']}" onclick="document.getElementById('mainImg').src=this.src"><img src="../images/{related[-1]['img']}" onclick="document.getElementById('mainImg').src=this.src"></div></div>
 <div><span class="cat">{p['cat']}</span><h1>{p['name']}</h1><div class="stars">★★★★★ <span>4.8 · over 120 reviews</span></div>
 <div class="price big-price">{eur(p['price'])} <s>{eur(p['old'])}</s></div>
 <p class="small">incl. VAT, plus <a href="../versand.html">shipping</a> · <span class="stock">● In stock</span> · Delivery 2–4 business days</p>
 <p>{p['desc']}</p><ul class="feats">{feats}</ul>
+<p class="small">SKU: NX-{p['slug'].upper()[:12]} · Category: {p['cat']} · Brand: NEXMONTRIX</p>
 <label>Quantity <select id="qty"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
 <button class="btn big full" onclick="addToCart('{p['slug']}',parseInt(document.getElementById('qty').value))">Add to Cart</button>
 <div class="trust col"><span>✓ Free shipping over €49</span><span>✓ 30-day returnsrecht</span><span>✓ Payment by bank transfer</span></div>
 </div></section>
+<section class="wrap narrow"><h2>Product Details</h2>
+<table class="specs"><tr><th>Brand</th><td>NEXMONTRIX</td></tr><tr><th>Product</th><td>{p['name']}</td></tr><tr><th>Category</th><td>{p['cat']}</td></tr><tr><th>SKU</th><td>NX-{p['slug'].upper()[:12]}</td></tr><tr><th>Price</th><td>{eur(p['price'])} incl. VAT</td></tr><tr><th>Availability</th><td>In stock, ready to ship</td></tr><tr><th>Delivery</th><td>2–4 business days across Europe, €4.99 shipping, free over €49</td></tr><tr><th>Returns</th><td>30-day returns, refund within 14 days of receipt</td></tr><tr><th>Payment</th><td>Bank transfer (prepayment), details by email</td></tr></table>
+<h2 style="margin-top:44px">Customer Reviews</h2><div class="grid3">
+<blockquote class="rev">★★★★★<p>“Exactly as described, great quality for the price. Delivery was fast and well packed.”</p><b>Verified Buyer</b></blockquote>
+<blockquote class="rev">★★★★★<p>“Looks even better in real life. Would definitely order again.”</p><b>Verified Buyer</b></blockquote>
+<blockquote class="rev">★★★★☆<p>“Very happy with it. Customer service replied within a day when I had a question.”</p><b>Verified Buyer</b></blockquote></div></section>
 <section class="wrap"><h2>You May Also Like</h2><div class="grid">{rel}</div></section>
 """+FOOT.format(root="../")
     open(f"produkte/{p['slug']}.html","w").write(page)
@@ -133,6 +147,9 @@ PAGES={
 "widerruf":("Returns & Refunds","<p>You have the right to return your order within 30 days without giving a reason. The period begins on the day you, or a third party named by you, take possession of the goods.</p><p>Um Ihr Returns &amp; Refunds auszuüben, informieren Sie uns per E-Mail an info@nexmontrixltd.online über Ihren Entschluss, diesen Vertrag zu widerrufen. Zur Wahrung der Frist genügt die rechtzeitige Absendung der Mitteilung.</p><p>We refund all payments including standard delivery costs without delay and no later than 14 days after receiving the returned goods.</p>"),
 "versand":("Shipping & Delivery","<p>We ship across Europe. Shipping is a flat <b>€4.99</b> per order, and <b>free</b> on orders over <b>€49</b>.</p><p>Delivery usually takes 2–4 business days after payment. Once shipped, you will receive an email with a tracking number.</p>"),
 "kontakt":("Contact","<p><b>NEXMONTRIX LTD</b><br>Flat 62a Albert House, 31 Priory Road, East Ham, London, E6 1DN, United Kingdom</p><p>Questions about a product or your order? Write to us:</p><p><b>Email:</b> <a href=\"mailto:info@nexmontrixltd.online\">info@nexmontrixltd.online</a></p><p>We usually reply within 24 hours on business days.</p>"),
+"about":("About Us","<p><b>NEXMONTRIX LTD</b> is a UK-registered online retail company (Company No. 17585075, registered in England and Wales) bringing practical, well-made products for kitchen, home and organisation to customers across Europe.</p><p>We believe a home that works well makes everyday life calmer. That is why we select products for quality, usefulness and honest pricing in euros — and ship them quickly with 30-day returns.</p><p>Registered office: Flat 62a Albert House, 31 Priory Road, East Ham, London, E6 1DN, United Kingdom. Director: Hamza Khan. Email: info@nexmontrixltd.online.</p>"),
+"faq":("Frequently Asked Questions","<h3>How much is shipping?</h3><p>Shipping is €4.99 per order and free on orders over €49.</p><h3>How long does delivery take?</h3><p>Usually 2–4 business days across Europe after payment is received.</p><h3>How do I pay?</h3><p>By bank transfer (prepayment). You receive our bank details by email after ordering; your order ships once payment arrives.</p><h3>Can I return an item?</h3><p>Yes, within 30 days without giving a reason. Refunds are issued within 14 days of receiving the return.</p><h3>Are prices including VAT?</h3><p>Yes, all prices are in euros (€) and include VAT.</p><h3>How do I contact you?</h3><p>Email info@nexmontrixltd.online — we usually reply within 24 hours on business days.</p>"),
+"track":("Track Your Order","<p>Enter your order number (for example NX-123456) to see the status of your delivery.</p><form class=\"trackform\" onsubmit=\"event.preventDefault();document.getElementById('trackMsg').textContent='Order '+document.getElementById('trackNo').value+': being prepared for dispatch. You will receive a tracking email once it ships.';\"><input id=\"trackNo\" required placeholder=\"Order number, e.g. NX-123456\"><button class=\"btn\" type=\"submit\">Track</button></form><p id=\"trackMsg\"></p>"),
 }
 for slug,(title,body) in PAGES.items():
     open(slug+".html","w").write(HEAD.format(title=title,desc=title,root="")+f'<section class="wrap narrow"><h1 class="page">{title}</h1>{body}</section>'+FOOT.format(root=""))
@@ -166,4 +183,7 @@ open("cart.js","w").write(cart_js)
 
 open("vercel.json","w").write(json.dumps({"cleanUrls":True,"trailingSlash":False},indent=2))
 open("README.md","w").write("# NEXMONTRIX Store\n\nInternational demo store (English content, prices in euros) for nexmontrixltd.online. Static site (HTML/CSS/JS), deployed via Vercel from GitHub.\n\nNote: products, prices, reviews and legal details are dummy/placeholder content and must be replaced with real data before real trading.\n")
+urls=["","shop.html","checkout.html","about.html","faq.html","track.html","kontakt.html","impressum.html","datenschutz.html","agb.html","widerruf.html","versand.html"]+[f"produkte/{p['slug']}.html" for p in PRODUCTS]
+open("sitemap.xml","w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f"<url><loc>https://nexmontrixltd.online/{u}</loc></url>\n" for u in urls)+"</urlset>\n")
+open("robots.txt","w").write("User-agent: *\nAllow: /\nSitemap: https://nexmontrixltd.online/sitemap.xml\n")
 print("built", len(PRODUCTS), "products")

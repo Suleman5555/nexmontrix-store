@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Us | NEXMONTRIX</title>
+<meta name="description" content="About Us">
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"></head><body>
+<div class="topbar">Free shipping on orders over €49 &nbsp;·&nbsp; Fast delivery across Europe in 2–4 business days &nbsp;·&nbsp; 30-day returns</div>
+<header><a class="logo" href="index.html">NEX<span>MONTRIX</span></a>
+<nav><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="index.html#vorteile">Why Us</a><a href="about.html">About Us</a><a href="faq.html">FAQ</a><a href="kontakt.html">Contact</a></nav>
+<button class="cartbtn" onclick="openCart()">Cart <span id="cartCount">0</span></button></header>
+<section class="wrap narrow"><h1 class="page">About Us</h1><p><b>NEXMONTRIX LTD</b> is a UK-registered online retail company (Company No. 17585075, registered in England and Wales) bringing practical, well-made products for kitchen, home and organisation to customers across Europe.</p><p>We believe a home that works well makes everyday life calmer. That is why we select products for quality, usefulness and honest pricing in euros — and ship them quickly with 30-day returns.</p><p>Registered office: Flat 62a Albert House, 31 Priory Road, East Ham, London, E6 1DN, United Kingdom. Director: Hamza Khan. Email: info@nexmontrixltd.online.</p></section><footer><div class="fgrid">
+<div><div class="logo light">NEX<span>MONTRIX</span></div><p>Products for kitchen, home and organisation – chosen for everyday life, shipped across Europe.</p></div>
+<div><h4>Shop</h4><a href="shop.html">All Products</a><a href="shop.html">Kitchen</a><a href="shop.html">Storage</a><a href="shop.html">Home</a></div>
+<div><h4>Service</h4><a href="versand.html">Shipping &amp; Delivery</a><a href="widerruf.html">Returns &amp; Refunds</a><a href="track.html">Track Your Order</a><a href="faq.html">FAQ</a><a href="about.html">About Us</a><a href="kontakt.html">Contact</a></div>
+<div><h4>Rechtliches</h4><a href="impressum.html">Imprint</a><a href="datenschutz.html">Privacy Policy</a><a href="agb.html">Terms &amp; Conditions</a></div>
+</div><div class="newsletter"><h4>Get 10% off your first order</h4><p>Join our newsletter for new products and exclusive offers. No spam, unsubscribe anytime.</p><form onsubmit="event.preventDefault();this.innerHTML='<b>Thank you! Your code: WELCOME10</b>';"><input type="email" required placeholder="Your email address"><button type="submit">Subscribe</button></form></div>
+<div class="fbot">© 2026 NEXMONTRIX LTD · Registered in England and Wales, Company No. 17585075 · All prices in euros (€), incl. VAT, plus shipping.</div></footer>
+<div id="cartDrawer" class="drawer"><div class="dhead"><h3>Your Cart</h3><button onclick="closeCart()">✕</button></div>
+<div id="cartItems"></div><div class="dfoot"><div class="row"><span>Subtotal</span><b id="cartTotal">0,00 €</b></div>
+<p class="small">plus €4.99 shipping · free over €49</p>
+<a class="btn full" href="checkout.html">Checkout</a></div></div>
+<div id="overlay" onclick="closeCart()"></div><div id="toast"></div>
+<script>const ROOT="";</script><script src="cart.js"></script></body></html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frequently Asked Questions | NEXMONTRIX</title>
+<meta name="description" content="Frequently Asked Questions">
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"></head><body>
+<div class="topbar">Free shipping on orders over €49 &nbsp;·&nbsp; Fast delivery across Europe in 2–4 business days &nbsp;·&nbsp; 30-day returns</div>
+<header><a class="logo" href="index.html">NEX<span>MONTRIX</span></a>
+<nav><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="index.html#vorteile">Why Us</a><a href="about.html">About Us</a><a href="faq.html">FAQ</a><a href="kontakt.html">Contact</a></nav>
+<button class="cartbtn" onclick="openCart()">Cart <span id="cartCount">0</span></button></header>
+<section class="wrap narrow"><h1 class="page">Frequently Asked Questions</h1><h3>How much is shipping?</h3><p>Shipping is €4.99 per order and free on orders over €49.</p><h3>How long does delivery take?</h3><p>Usually 2–4 business days across Europe after payment is received.</p><h3>How do I pay?</h3><p>By bank transfer (prepayment). You receive our bank details by email after ordering; your order ships once payment arrives.</p><h3>Can I return an item?</h3><p>Yes, within 30 days without giving a reason. Refunds are issued within 14 days of receiving the return.</p><h3>Are prices including VAT?</h3><p>Yes, all prices are in euros (€) and include VAT.</p><h3>How do I contact you?</h3><p>Email info@nexmontrixltd.online — we usually reply within 24 hours on business days.</p></section><footer><div class="fgrid">
+<div><div class="logo light">NEX<span>MONTRIX</span></div><p>Products for kitchen, home and organisation – chosen for everyday life, shipped across Europe.</p></div>
+<div><h4>Shop</h4><a href="shop.html">All Products</a><a href="shop.html">Kitchen</a><a href="shop.html">Storage</a><a href="shop.html">Home</a></div>
+<div><h4>Service</h4><a href="versand.html">Shipping &amp; Delivery</a><a href="widerruf.html">Returns &amp; Refunds</a><a href="track.html">Track Your Order</a><a href="faq.html">FAQ</a><a href="about.html">About Us</a><a href="kontakt.html">Contact</a></div>
+<div><h4>Rechtliches</h4><a href="impressum.html">Imprint</a><a href="datenschutz.html">Privacy Policy</a><a href="agb.html">Terms &amp; Conditions</a></div>
+</div><div class="newsletter"><h4>Get 10% off your first order</h4><p>Join our newsletter for new products and exclusive offers. No spam, unsubscribe anytime.</p><form onsubmit="event.preventDefault();this.innerHTML='<b>Thank you! Your code: WELCOME10</b>';"><input type="email" required placeholder="Your email address"><button type="submit">Subscribe</button></form></div>
+<div class="fbot">© 2026 NEXMONTRIX LTD · Registered in England and Wales, Company No. 17585075 · All prices in euros (€), incl. VAT, plus shipping.</div></footer>
+<div id="cartDrawer" class="drawer"><div class="dhead"><h3>Your Cart</h3><button onclick="closeCart()">✕</button></div>
+<div id="cartItems"></div><div class="dfoot"><div class="row"><span>Subtotal</span><b id="cartTotal">0,00 €</b></div>
+<p class="small">plus €4.99 shipping · free over €49</p>
+<a class="btn full" href="checkout.html">Checkout</a></div></div>
+<div id="overlay" onclick="closeCart()"></div><div id="toast"></div>
+<script>const ROOT="";</script><script src="cart.js"></script></body></html>

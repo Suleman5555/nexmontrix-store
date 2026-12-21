@@ -7,11 +7,12 @@
 <link rel="stylesheet" href="styles.css"></head><body>
 <div class="topbar">Free shipping on orders over €49 &nbsp;·&nbsp; Fast delivery across Europe in 2–4 business days &nbsp;·&nbsp; 30-day returns</div>
 <header><a class="logo" href="index.html">NEX<span>MONTRIX</span></a>
-<nav><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="index.html#vorteile">Why Us</a><a href="kontakt.html">Contact</a></nav>
+<nav><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="index.html#vorteile">Why Us</a><a href="about.html">About Us</a><a href="faq.html">FAQ</a><a href="kontakt.html">Contact</a></nav>
 <button class="cartbtn" onclick="openCart()">Cart <span id="cartCount">0</span></button></header>
 
 <section class="wrap"><h1 class="page">Shop</h1><p class="sub">All products at a glance. All prices in euros (€), incl. VAT, plus €4.99 shipping (free over €49).</p>
 <div class="filters"><button class="fbtn active" onclick="filterCat('Alle',this)">All</button><button class="fbtn" onclick="filterCat('Kitchen',this)">Kitchen</button><button class="fbtn" onclick="filterCat('Storage',this)">Storage</button><button class="fbtn" onclick="filterCat('Home',this)">Home</button><button class="fbtn" onclick="filterCat('On the Go',this)">On the Go</button></div>
+<div class="shop-tools"><input id="searchBox" type="search" placeholder="Search products..." oninput="applyShop()"><select id="sortBox" onchange="applyShop()"><option value="">Sort: Featured</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option><option value="name">Name A–Z</option></select></div>
 <div class="grid" id="shopGrid"><article class="card"><span class="badge">Bestseller</span><a href="produkte/vorratsdosen.html"><img src="images/vorratsdosen.jpg" alt="Airtight Glass Storage Jars with Bamboo Lids – Set of 6" loading="lazy"></a>
 <div class="cbody"><span class="cat">Kitchen</span><h3><a href="produkte/vorratsdosen.html">Airtight Glass Storage Jars with Bamboo Lids – Set of 6</a></h3>
 <div class="stars">★★★★★ <span>4.8</span></div>
@@ -51,16 +52,37 @@
 <div class="cbody"><span class="cat">Storage</span><h3><a href="produkte/kleiderbuegel.html">Space-Saving Velvet Hangers – Set of 20</a></h3>
 <div class="stars">★★★★★ <span>4.8</span></div>
 <div class="price">€17.99 <s>€24.99</s></div><p class="small">incl. VAT, plus shipping</p>
-<button class="btn full" onclick="addToCart('kleiderbuegel')">Add to Cart</button></div></article></div></section>
-<script>const CATS={"vorratsdosen": "Kitchen", "schneidebrett": "Kitchen", "aufbewahrungsboxen": "Storage", "trinkflasche": "On the Go", "reinigungstuecher": "Home", "einkaufstaschen": "On the Go", "backmatte": "Kitchen", "kleiderbuegel": "Storage"};
-function filterCat(c,btn){document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
-document.querySelectorAll('#shopGrid .card').forEach(card=>{const slug=card.querySelector('button').getAttribute('onclick').match(/'([^']+)'/)[1];card.style.display=(c==='Alle'||CATS[slug]===c)?'':'none';});}</script>
+<button class="btn full" onclick="addToCart('kleiderbuegel')">Add to Cart</button></div></article>
+<article class="card"><span class="badge">Premium</span><a href="produkte/dinnerware.html"><img src="images/dinnerware.jpg" alt="Ceramic Stoneware Dinner Set – 12 Pieces" loading="lazy"></a>
+<div class="cbody"><span class="cat">Kitchen</span><h3><a href="produkte/dinnerware.html">Ceramic Stoneware Dinner Set – 12 Pieces</a></h3>
+<div class="stars">★★★★★ <span>4.8</span></div>
+<div class="price">€49.99 <s>€69.99</s></div><p class="small">incl. VAT, plus shipping</p>
+<button class="btn full" onclick="addToCart('dinnerware')">Add to Cart</button></div></article>
+<article class="card"><a href="produkte/towels.html"><img src="images/towels.jpg" alt="Luxury Cotton Towel Set – 6 Pieces" loading="lazy"></a>
+<div class="cbody"><span class="cat">Home</span><h3><a href="produkte/towels.html">Luxury Cotton Towel Set – 6 Pieces</a></h3>
+<div class="stars">★★★★★ <span>4.8</span></div>
+<div class="price">€34.99 <s>€47.99</s></div><p class="small">incl. VAT, plus shipping</p>
+<button class="btn full" onclick="addToCart('towels')">Add to Cart</button></div></article>
+<article class="card"><span class="badge">New</span><a href="produkte/desk-organizer.html"><img src="images/desk-organizer.jpg" alt="Bamboo Desk Organizer with Drawer" loading="lazy"></a>
+<div class="cbody"><span class="cat">Storage</span><h3><a href="produkte/desk-organizer.html">Bamboo Desk Organizer with Drawer</a></h3>
+<div class="stars">★★★★★ <span>4.8</span></div>
+<div class="price">€22.99 <s>€31.99</s></div><p class="small">incl. VAT, plus shipping</p>
+<button class="btn full" onclick="addToCart('desk-organizer')">Add to Cart</button></div></article>
+<article class="card"><a href="produkte/lunch-bag.html"><img src="images/lunch-bag.jpg" alt="Insulated Lunch Bag – Leak-Proof, 10 L" loading="lazy"></a>
+<div class="cbody"><span class="cat">On the Go</span><h3><a href="produkte/lunch-bag.html">Insulated Lunch Bag – Leak-Proof, 10 L</a></h3>
+<div class="stars">★★★★★ <span>4.8</span></div>
+<div class="price">€18.99 <s>€25.99</s></div><p class="small">incl. VAT, plus shipping</p>
+<button class="btn full" onclick="addToCart('lunch-bag')">Add to Cart</button></div></article></div></section>
+<script>const CATS={"vorratsdosen": "Kitchen", "schneidebrett": "Kitchen", "aufbewahrungsboxen": "Storage", "trinkflasche": "On the Go", "reinigungstuecher": "Home", "einkaufstaschen": "On the Go", "backmatte": "Kitchen", "kleiderbuegel": "Storage", "dinnerware": "Kitchen", "towels": "Home", "desk-organizer": "Storage", "lunch-bag": "On the Go"};
+let CURCAT='Alle';function filterCat(c,btn){CURCAT=c;document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');applyShop();}function applyShop(){const q=(document.getElementById('searchBox').value||'').toLowerCase();const sort=document.getElementById('sortBox').value;const grid=document.getElementById('shopGrid');const cards=[...grid.children];cards.sort((a,b)=>{const pa=parseFloat(a.querySelector('.price').textContent.replace('€',''));const pb=parseFloat(b.querySelector('.price').textContent.replace('€',''));if(sort==='low')return pa-pb;if(sort==='high')return pb-pa;if(sort==='name')return a.querySelector('h3').textContent.localeCompare(b.querySelector('h3').textContent);return 0;});cards.forEach(c=>grid.appendChild(c));const c=CURCAT;
+document.querySelectorAll('#shopGrid .card').forEach(card=>{const slug=card.querySelector('button').getAttribute('onclick').match(/'([^']+)'/)[1];card.style.display=((c==='Alle'||CATS[slug]===c)&&card.textContent.toLowerCase().includes(q))?'':'none';});}</script>
 <footer><div class="fgrid">
 <div><div class="logo light">NEX<span>MONTRIX</span></div><p>Products for kitchen, home and organisation – chosen for everyday life, shipped across Europe.</p></div>
 <div><h4>Shop</h4><a href="shop.html">All Products</a><a href="shop.html">Kitchen</a><a href="shop.html">Storage</a><a href="shop.html">Home</a></div>
-<div><h4>Service</h4><a href="versand.html">Shipping &amp; Delivery</a><a href="widerruf.html">Returns &amp; Refunds</a><a href="kontakt.html">Contact</a></div>
+<div><h4>Service</h4><a href="versand.html">Shipping &amp; Delivery</a><a href="widerruf.html">Returns &amp; Refunds</a><a href="track.html">Track Your Order</a><a href="faq.html">FAQ</a><a href="about.html">About Us</a><a href="kontakt.html">Contact</a></div>
 <div><h4>Rechtliches</h4><a href="impressum.html">Imprint</a><a href="datenschutz.html">Privacy Policy</a><a href="agb.html">Terms &amp; Conditions</a></div>
-</div><div class="fbot">© 2026 NEXMONTRIX LTD · Registered in England and Wales, Company No. 17585075 · All prices in euros (€), incl. VAT, plus shipping.</div></footer>
+</div><div class="newsletter"><h4>Get 10% off your first order</h4><p>Join our newsletter for new products and exclusive offers. No spam, unsubscribe anytime.</p><form onsubmit="event.preventDefault();this.innerHTML='<b>Thank you! Your code: WELCOME10</b>';"><input type="email" required placeholder="Your email address"><button type="submit">Subscribe</button></form></div>
+<div class="fbot">© 2026 NEXMONTRIX LTD · Registered in England and Wales, Company No. 17585075 · All prices in euros (€), incl. VAT, plus shipping.</div></footer>
 <div id="cartDrawer" class="drawer"><div class="dhead"><h3>Your Cart</h3><button onclick="closeCart()">✕</button></div>
 <div id="cartItems"></div><div class="dfoot"><div class="row"><span>Subtotal</span><b id="cartTotal">0,00 €</b></div>
 <p class="small">plus €4.99 shipping · free over €49</p>
